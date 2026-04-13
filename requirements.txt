@@ -1,0 +1,13 @@
+streamlit
+torch
+torchaudio
+librosa
+numpy
+pandas
+matplotlib
+soundfile
+scikit-learn
+google-generativeai
+python-dotenv
+pyyaml
+boto3

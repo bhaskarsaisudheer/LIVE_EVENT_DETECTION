@@ -1,0 +1,47 @@
+# configs/thresholds.yaml
+# Phase 5: Risk Mapping & Thresholds Configuration
+# 
+# This file defines how model predictions are converted to safety badges
+# for the Streamlit app. Based on UrbanSound8K classes and safety policy.
+
+# Classes that trigger "Likely Unsafe" badge
+# These represent potentially dangerous or emergency sounds
+unsafe_labels:
+  - "siren"         # Emergency vehicles, alerts
+  - "gun_shot"      # Firearm discharge
+  - "glass_breaking" # Note: UrbanSound8K doesn't have this, but keeping for extensibility
+
+# Default confidence threshold for unsafe detection
+# If ANY unsafe class >= this threshold → "Likely Unsafe" badge
+risk_threshold_default: 0.60
+
+# Threshold range for Streamlit slider (min, max)
+# Allows users to adjust sensitivity in the app
+risk_threshold_range:
+  min: 0.40
+  max: 0.80
+  step: 0.05
+
+# Display settings for the app
+display:
+  safe_badge:
+    text: "Safe"
+    color: "green"
+    icon: "✅"
+  
+  unsafe_badge:
+    text: "Likely Unsafe" 
+    color: "red"
+    icon: "🚨"
+
+# Safety tips shown with unsafe badge
+safety_tips:
+  siren: "Emergency vehicle detected. Stay alert and give way to emergency services."
+  gun_shot: "Loud explosive sound detected. If this is unexpected, consider moving to safety and contacting authorities."
+  default: "Potentially unsafe audio detected. Please be aware of your surroundings."
+
+# Model confidence display settings
+prediction_display:
+  show_top_n: 3           # Show top N predictions
+  confidence_threshold: 0.01  # Hide predictions below this threshold
+  percentage_format: true     # Show as percentages vs decimals

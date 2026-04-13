@@ -1,0 +1,24 @@
+# Data configuration (Locked in Phase 2)
+data_root: "data/UrbanSound8K"
+metadata_csv: "data/UrbanSound8K/metadata/UrbanSound8K.csv"
+
+# Preprocessing (locked)
+sample_rate: 16000
+clip_seconds: 4.0
+n_mels: 64
+win_length: 1024
+hop_length: 256
+mono: true
+normalize: true
+
+# Classes saved by EDA
+classes: "@from_file:configs/classes.json"
+
+# Safety mapping (policy only; thresholds in Phase 5)
+unsafe_labels: ["siren", "gun_shot", "glass_break"]
+
+# Augmentation flags (all OFF by default; training-only if enabled)
+augment:
+  time_shift: {enabled: false, max_ratio: 0.10}
+  gain_db:    {enabled: false, max_abs: 3.0}
+  specaugment:{enabled: false, time_masks: 1, freq_masks: 1, max_time_pct: 0.10, max_freq_bins: 8}
